@@ -49,7 +49,7 @@ curl -s http://127.0.0.1:3080/skin/status
 
 只做一件事：在**官方扩展点**上换掉 DSH 的视觉 token（品牌色、圆角、阴影、选区、
 滚动条），不改组件类名、不 fork 本体、不注入 HTML。因此 DSH 升级时它几乎不会
-失效；即使失效，也只是颜色回到默认，不会像 `dsh-passwords` 那样把服务搞挂。
+失效；即使失效，也只是颜色回到默认，不会把服务搞挂（本插件只覆盖 token，不碰组件内部）。
 
 ### 为什么是 token 而不是 CSS 覆盖
 
@@ -115,7 +115,7 @@ URL=$(journalctl -u deepseek-harness.service --since today | grep -o 'http://127
 # 2) 真浏览器验收：连续 13 项断言 + before/after 截图
 cd /opt/dsh/dsh-skin
 PLAYWRIGHT_PATH=~/workspace/hermes-site/tools/node_modules/playwright \
-  node scripts/verify-ui.mjs --url "$URL" --out ~/workspace/dsh-ext/docs/verification/skin
+  node scripts/verify-ui.mjs --url "$URL" --out ./docs/verification/skin
 ```
 
 断言内容：`__dshSkin` 已挂载、样式表在 `head` 末尾、`html[data-dsh-skin]` 作用域、
